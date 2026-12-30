@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mano Brava</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/jugador.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <span class="marca">Mano Brava</span>
+    <span class="cuenta"><span id="nombre"></span> <strong id="saldo" class="fichas"></strong></span>
+    <button id="salir" class="enlace">Salir</button>
+  </header>
+
+  <main id="salon" class="pagina" hidden>
+    <p id="aviso" class="aviso" role="status" hidden></p>
+    <section id="sinFichas" class="aviso con-accion" hidden>
+      <span>Te estás quedando sin fichas. La casa invita $ 2.000.</span>
+      <button id="pedirFichas" class="principal">Pedir fichas</button>
+    </section>
+    <section class="practica">
+      <div>
+        <h1>Jugá una mano ahora</h1>
+        <p>Una mesa con rivales automáticos, luz de $ 50.</p>
+      </div>
+      <form id="formPractica">
+        <fieldset class="segmentos">
+          <legend>Rivales</legend>
+          <label><input type="radio" name="rivales" value="1"><span>1</span></label>
+          <label><input type="radio" name="rivales" value="2"><span>2</span></label>
+          <label><input type="radio" name="rivales" value="3" checked><span>3</span></label>
+          <label><input type="radio" name="rivales" value="4"><span>4</span></label>
+        </fieldset>
+        <button class="principal">Repartir</button>
+      </form>
+      <p id="errorPractica" class="aviso-error" role="alert" hidden></p>
+    </section>
+    <section>
+      <h2>Mesas abiertas</h2>
+      <p class="tenue">El juego empieza cuando se ocupa el último lugar. Necesitás un saldo de al menos diez veces la luz.</p>
+      <p id="errorMesas" class="aviso-error" role="alert" hidden></p>
+      <div id="mesas" class="mesas"></div>
+    </section>
+  </main>
+
+  <main id="partida" class="partida" hidden>
+    <section class="pano">
+      <header>
+        <p id="datosMesa"></p>
+        <button id="abandonar" class="enlace">Dejar la mesa</button>
+      </header>
+      <div id="rivales" class="rivales"></div>
+      <div class="centro">
+        <p class="pozo" id="pozo"></p>
+        <p id="mensaje" class="mensaje" role="status"></p>
+        <div id="tiempo" class="tiempo" hidden><i></i><span></span></div>
+      </div>
+      <div id="misCartas" class="mis-cartas"></div>
+      <p id="miFigura" class="mi-figura"></p>
+      <div class="acciones">
+        <p id="errorJuego" class="aviso-error" role="alert" hidden></p>
+        <form id="formApostar" hidden>
+          <label>Tu apuesta <input name="monto" type="number" min="1" step="1" required inputmode="numeric"></label>
+          <div id="atajos" class="atajos"></div>
+          <button class="principal">Apostar</button>
+          <button type="button" class="secundario" data-accion="pasar">Pasar</button>
+        </form>
+        <div id="responder" class="botones" hidden>
+          <button class="principal" data-accion="pagar" id="pagar"></button>
+          <button class="secundario" data-accion="pasar">No pagar</button>
+        </div>
+        <div id="pedir" class="botones" hidden>
+          <button class="principal" data-accion="cartas" id="cambiar"></button>
+        </div>
+        <div id="final" class="botones" hidden>
+          <button class="principal" data-accion="continuar" id="continuar">Jugar otra mano</button>
+        </div>
+      </div>
+    </section>
+    <details class="figuras" id="panelFiguras" open>
+      <summary>Figuras, de mayor a menor</summary>
+      <ol id="figuras"></ol>
+    </details>
+  </main>
+</body>
+</html>

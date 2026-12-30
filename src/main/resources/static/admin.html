@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mano Brava: administración</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/admin.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <span class="marca">Mano Brava</span>
+    <span class="cuenta" id="nombre"></span>
+    <button id="salir" class="enlace">Salir</button>
+  </header>
+  <main id="contenido" class="pagina admin" hidden>
+    <section class="resumen">
+      <h1>Mesas</h1>
+      <p>Recaudado en comisiones <strong id="recaudado" class="fichas"></strong></p>
+    </section>
+    <div class="columnas">
+      <div>
+        <section id="mesas"></section>
+        <section id="historial" hidden>
+          <h2 id="tituloHistorial"></h2>
+          <div id="manos"></div>
+        </section>
+      </div>
+      <form id="formMesa" class="tarjeta">
+        <h2>Nueva mesa</h2>
+        <label>Jugadores (2 a 5) <input name="jugadores" type="number" value="3" required></label>
+        <label>Luz o apuesta base <input name="apuestaBase" type="number" value="100" required></label>
+        <label>Comisión, % (1 a 50) <input name="comision" type="number" value="5" required></label>
+        <p id="errorMesa" class="aviso-error" role="alert" hidden></p>
+        <button class="principal">Crear mesa</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

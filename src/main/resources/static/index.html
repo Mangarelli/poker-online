@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mano Brava: póker de cinco cartas</title>
+  <meta name="description" content="Póker de cinco cartas multijugador en tiempo real">
+  <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/ingreso.js"></script>
+</head>
+<body class="ingreso">
+  <section class="portada">
+    <h1>Mano Brava</h1>
+    <p>Póker de cinco cartas, con amigos o contra la máquina.</p>
+    <div id="abanico" class="abanico" aria-hidden="true"></div>
+  </section>
+  <main>
+    <form id="formIngreso">
+      <h2>Sentate a la mesa</h2>
+      <fieldset class="segmentos">
+        <legend class="oculto">Tipo de usuario</legend>
+        <label><input type="radio" name="rol" value="jugador" checked><span>Jugador</span></label>
+        <label><input type="radio" name="rol" value="administrador"><span>Administrador</span></label>
+      </fieldset>
+      <label>Cédula <input name="cedula" required autocomplete="username"></label>
+      <label>Contraseña <input name="password" type="password" required autocomplete="current-password"></label>
+      <p id="error" class="aviso-error" role="alert" hidden></p>
+      <button class="principal">Ingresar</button>
+    </form>
+    <section class="cuentas">
+      <h3>Cuentas de prueba</h3>
+      <p class="tenue">Elegí una para completar el formulario. Para jugar con varias a la vez, abrí una pestaña por jugador.</p>
+      <div id="cuentas"></div>
+    </section>
+  </main>
+</body>
+</html>

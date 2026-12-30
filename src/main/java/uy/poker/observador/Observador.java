@@ -1,0 +1,6 @@
+package uy.poker.observador;
+
+public interface Observador {
+
+    void actualizar(Observable origen, Object evento);
+}
